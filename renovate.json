@@ -1,10 +1,11 @@
 {
   "extends": [
-    "config:base"
+    "config:recommended"
   ],
   "automerge": true,
-  "automergeType": "branch",
-  "major": {
-    "automerge": false
-  }
+  "automergeType": "pr",
+  "rebaseWhen": "conflicted",
+  "gitIgnoredAuthors": [
+    "367013718+renovate-repair[bot]@users.noreply.github.com"
+  ]
 }
