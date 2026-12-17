@@ -22,3 +22,5 @@ target
 
 # logback
 logback.out.xml
+# gh-aw audit/logs downloads
+.github/aw/logs/
