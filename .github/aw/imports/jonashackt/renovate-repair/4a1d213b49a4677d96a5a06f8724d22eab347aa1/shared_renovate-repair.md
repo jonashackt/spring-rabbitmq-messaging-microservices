@@ -13,6 +13,11 @@ import-schema:
     type: string
     required: true
     description: "One short phrase describing the project WITHOUT version numbers, e.g. 'a Nuxt application' or 'a Spring Boot Maven multi-module application'. Renovate keeps changing the versions, the agent reads them from the manifest."
+  migrations:
+    type: choice
+    options: [never, majors]
+    default: never
+    description: "Migration policy. never: escalate framework migrations. majors: attempt a bounded migration for major updates. Use majors only when a human reviews and merges major updates (no automerge for majors in renovate.json)."
   protected_excludes:
     type: array
     items:
@@ -84,7 +89,7 @@ This workflow runs when the CI workflow has completed with a failure on a `renov
    - If you escalated before, call `noop`. A human has already been told, do not comment again.
    - If there are already 2 repair attempts, do not reproduce the build and do not push. Leave one review comment on the bumped line in the manifest saying that 2 earlier fixes did not hold (for example because Renovate rebased the branch), then stop.
    - Otherwise continue.
-2. Determine what was updated and whether it is a patch, minor or major bump.
+2. Determine what was updated and whether it is a patch, minor or major bump. The migration policy of this repository is `${{ github.aw.import-inputs.migrations }}`, the skill section "Migrations" says what that means for the update at hand.
 3. Reproduce the failure with `${{ github.aw.import-inputs.build_cmd }}` and read the log. Run every command on its own: a chain with `;`, `&&` or a subshell is denied as a whole if any part is not allowed. If the build command is a chain, split it into its parts and run them one by one.
 4. Apply the smallest fix and push it to the pull request branch with `push_to_pull_request_branch`, always passing `repo` (`${{ github.repository }}`), `pull_request_number` (there is no triggering pull request in this run), `branch` (the local branch you committed to) and `message`. Without `repo` the first call is rejected. Never remove, disable or weaken tests. The push starts a new CI run. If it fails again, this workflow runs again.
 5. If the cause is beyond what you can determine from the log and the release notes, do not guess: leave a review comment on the relevant diff line stating the exact failing command or error and what you tried. Always pass `repo` (`${{ github.repository }}`) and the pull request's number as `pull_request_number` to the comment tool as well.
@@ -93,7 +98,7 @@ This workflow runs when the CI workflow has completed with a failure on a `renov
 ## Constraints
 
 - Always finish with exactly one outcome: a pushed fix, an escalation review comment, or `noop`. A run that ends without one wastes its cost and tells nobody anything.
-- Time-box the work. If you have no tested fix after about 8 minutes of debugging, stop and escalate with what you found, do not keep digging.
+- Time-box the work. If you have no tested fix after about 8 minutes of debugging, stop and escalate with what you found, do not keep digging. A migration under the policy `majors` may take about 20 minutes.
 - Never modify files under `node_modules/` or any other installed or generated code to debug a failure. Read the log and the package's release notes instead.
 - Bot `GITHUB_TOKEN` reviews cannot approve, use comments only.
 - Never push to branches of pull requests that are not authored by Renovate.
