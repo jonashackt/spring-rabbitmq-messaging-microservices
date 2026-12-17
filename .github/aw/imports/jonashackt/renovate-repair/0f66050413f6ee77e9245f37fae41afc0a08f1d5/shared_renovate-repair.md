@@ -38,7 +38,8 @@ network:
 
 tools:
   github:
-    toolsets: [repos, issues, pull_requests]
+    # actions: lets the agent read the log of the failed CI job. Needed when the failing step cannot run in the sandbox (tests that need Docker), found in migration test 3.
+    toolsets: [repos, issues, pull_requests, actions]
     # The MCP gateway hides everything below this integrity level from the agent
     min-integrity: approved
     # GitHub classifies renovate[bot] as author_association CONTRIBUTOR, so its PRs count as "unapproved" and would be filtered out. trusted-users raises only this account to "approved" and keeps the global level. Caveat: the agent reads Renovate PR bodies, which contain third-party release notes.
@@ -90,7 +91,7 @@ This workflow runs when the CI workflow has completed with a failure on a `renov
    - If there are already 2 repair attempts, do not reproduce the build and do not push. Leave one review comment on the bumped line in the manifest saying that 2 earlier fixes did not hold (for example because Renovate rebased the branch), then stop.
    - Otherwise continue.
 2. Determine what was updated and whether it is a patch, minor or major bump. The migration policy of this repository is `${{ github.aw.import-inputs.migrations }}`, the skill section "Migrations" says what that means for the update at hand.
-3. Reproduce the failure with `${{ github.aw.import-inputs.build_cmd }}` and read the log. Run every command on its own: a chain with `;`, `&&` or a subshell is denied as a whole if any part is not allowed. If the build command is a chain, split it into its parts and run them one by one.
+3. Reproduce the failure with `${{ github.aw.import-inputs.build_cmd }}` and read the log. If the failing part cannot run in this sandbox (tests that need Docker, a database or other services), read the log of the failed CI job instead: use the GitHub Actions tools to find the failed run of the head branch and fetch the job logs, and work from the real error text. Run every command on its own: a chain with `;`, `&&` or a subshell is denied as a whole if any part is not allowed. If the build command is a chain, split it into its parts and run them one by one.
 4. Apply the smallest fix and push it to the pull request branch with `push_to_pull_request_branch`, always passing `repo` (`${{ github.repository }}`), `pull_request_number` (there is no triggering pull request in this run), `branch` (the local branch you committed to) and `message`. Without `repo` the first call is rejected. Never remove, disable or weaken tests. The push starts a new CI run. If it fails again, this workflow runs again.
 5. If the cause is beyond what you can determine from the log and the release notes, do not guess: leave a review comment on the relevant diff line stating the exact failing command or error and what you tried. Always pass `repo` (`${{ github.repository }}`) and the pull request's number as `pull_request_number` to the comment tool as well.
 6. If the build is not failing, or the pull request is not an update you can improve, call `noop`.
