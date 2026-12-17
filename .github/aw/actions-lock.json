@@ -8,7 +8,7 @@
     "jonashackt/renovate-repair/skills/dependency-upgrade-repair@experiment-migrations": {
       "repo": "jonashackt/renovate-repair/skills/dependency-upgrade-repair",
       "version": "experiment-migrations",
-      "sha": "4a1d213b49a4677d96a5a06f8724d22eab347aa1"
+      "sha": "43caedcce717b49ff9bbab61b2c362c388c3af27"
     }
   }
 }

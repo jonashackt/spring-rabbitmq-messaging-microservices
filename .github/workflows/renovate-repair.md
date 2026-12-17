@@ -2,7 +2,7 @@
 name: renovate-repair
 description: Repair red Renovate pull requests
 on:
-  bots: ["renovate[bot]"]
+  bots: ["renovate[bot]", "renovate-repair[bot]"]
   workflow_run:
     workflows: ["build"]
     types: [completed]
