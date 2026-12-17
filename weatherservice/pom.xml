@@ -13,7 +13,7 @@
     </parent>
 
     <properties>
-        <springdoc.version>2.10.2</springdoc.version>
+        <springdoc.version>3.3.0</springdoc.version>
     </properties>
 
     <dependencies>
