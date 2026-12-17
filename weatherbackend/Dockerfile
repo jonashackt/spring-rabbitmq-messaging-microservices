@@ -1,6 +1,6 @@
-FROM openjdk:8-jdk-alpine
+FROM eclipse-temurin:21-jre
 
-MAINTAINER Jonas Hecht
+LABEL org.opencontainers.image.authors="Jonas Hecht"
 
 VOLUME /tmp
 
