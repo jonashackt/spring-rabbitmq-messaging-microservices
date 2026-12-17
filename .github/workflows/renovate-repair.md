@@ -16,7 +16,8 @@ permissions:
   issues: read
   pull-requests: read
   actions: read
-timeout-minutes: 15
+timeout-minutes: 30
+max-ai-credits: 600
 engine:
   id: claude
   model-catalog: false
@@ -29,14 +30,15 @@ tools:
   bash:
     - "mvn:*"
 skills:
-  - jonashackt/renovate-repair/skills/dependency-upgrade-repair@v1
+  - jonashackt/renovate-repair/skills/dependency-upgrade-repair@experiment-migrations
 imports:
-  - uses: jonashackt/renovate-repair/shared/renovate-repair.md@v1
+  - uses: jonashackt/renovate-repair/shared/renovate-repair.md@experiment-migrations
     with:
       stack: maven
+      migrations: majors
       build_cmd: mvn package --batch-mode --no-transfer-progress
       app_description: a Spring Boot Maven multi-module application (RabbitMQ microservices)
-      protected_excludes: ["/pom.xml"]
+      protected_excludes: ["/pom.xml", "/weatherbackend/pom.xml", "/weatherservice/pom.xml", "/weathershare/pom.xml"]
 ---
 
 # Renovate repair
