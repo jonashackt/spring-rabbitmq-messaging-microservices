@@ -15,15 +15,11 @@
 
 	<dependencies>
 
+		<!-- Spring Boot 4 split classic RabbitTemplate/RabbitListener support out of spring-boot-starter-amqp
+		     (which now targets the new generic AMQP 1.0 client) into this dedicated starter -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-amqp</artifactId>
-		</dependency>
-
-		<!-- Spring Boot 4's starter-amqp now defaults to the new AMQP 1.0 client, not the classic RabbitTemplate/RabbitListener API this project uses -->
-		<dependency>
-			<groupId>org.springframework.amqp</groupId>
-			<artifactId>spring-rabbit</artifactId>
+			<artifactId>spring-boot-starter-rabbitmq</artifactId>
 		</dependency>
 
 		<!-- Spring Boot 4 defaults to Jackson 3 (tools.jackson.*); this project uses Jackson 2 (com.fasterxml.jackson.*) directly -->
