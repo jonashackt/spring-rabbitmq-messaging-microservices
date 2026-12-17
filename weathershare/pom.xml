@@ -15,15 +15,12 @@
 
 	<properties>
 		<maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
-		<jackson-annotations.version>2.23</jackson-annotations.version>
 	</properties>
 
 	<dependencies>
-		<!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-annotations -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-annotations</artifactId>
-			<version>${jackson-annotations.version}</version>
 		</dependency>
 
 	</dependencies>
