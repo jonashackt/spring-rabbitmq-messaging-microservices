@@ -37,17 +37,17 @@ public class MessagingConfiguration implements RabbitListenerConfigurer {
 
     @Bean
     public Queue queueWeatherSimple() {
-        return new Queue(QUEUE_WEATHER_SIMPLE, false);
+        return new Queue(QUEUE_WEATHER_SIMPLE, true);
     }
 
     @Bean
     public Queue queueWeatherBackend() {
-        return new Queue(QUEUE_WEATHER_BACKEND, false);
+        return new Queue(QUEUE_WEATHER_BACKEND, true);
     }
 
     @Bean
     public Queue queueWeatherService() {
-        return new Queue(QUEUE_WEATHER_SERVICE, false);
+        return new Queue(QUEUE_WEATHER_SERVICE, true);
     }
 
     @Bean
