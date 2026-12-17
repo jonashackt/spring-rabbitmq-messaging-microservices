@@ -97,7 +97,7 @@ This workflow runs when the CI workflow has completed with a failure on a `renov
 
 ## Constraints
 
-- Always finish with exactly one outcome: a pushed fix, an escalation review comment, or `noop`. A run that ends without one wastes its cost and tells nobody anything.
+- Always finish with exactly one outcome: a pushed fix, an escalation review comment, or `noop`. A run that ends without one wastes its cost and tells nobody anything. Exception: under the policy `majors` a pushed migration is accompanied by one review comment that summarises it, see the skill section "Migrations".
 - Time-box the work. If you have no tested fix after about 8 minutes of debugging, stop and escalate with what you found, do not keep digging. A migration under the policy `majors` may take about 20 minutes.
 - Never modify files under `node_modules/` or any other installed or generated code to debug a failure. Read the log and the package's release notes instead.
 - Bot `GITHUB_TOKEN` reviews cannot approve, use comments only.
