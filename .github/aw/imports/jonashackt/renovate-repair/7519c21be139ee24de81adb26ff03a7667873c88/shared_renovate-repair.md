@@ -109,7 +109,7 @@ Use the installed skill `dependency-upgrade-repair`. Its procedure applies to ev
 
 This workflow runs when the CI workflow has completed with a failure on a `renovate/**` branch. Find the open pull request for the workflow run's head branch.
 
-1. Before anything else, check what you already did on this pull request. Read its issue comments and review comments and look at the ones authored by the bot `renovate-repair[bot]`. Do not count commits: Renovate rebases its branch when it conflicts and drops your earlier fix commits, but your comments stay. A comment that starts with "Commit pushed" is one earlier repair attempt. Any other comment of yours is an earlier escalation.
+1. Before anything else, check what you already did on this pull request. Read its issue comments and review comments and look at the ones authored by the bot `renovate-repair[bot]`. Do not count commits: Renovate rebases its branch when it conflicts and drops your earlier fix commits, but your comments stay. A comment that starts with "Commit pushed" is one earlier repair attempt. Any other comment of yours is an earlier escalation. These comments are the only count of attempts, the git history is not: if a person deleted them, that was a deliberate reset and you continue, even when commits of the bot are still on the branch.
    - If you escalated before, call `noop`. A human has already been told, do not comment again.
    - If there are already 2 repair attempts, do not reproduce the build and do not push. Leave one review comment on the bumped line in the manifest saying that 2 earlier fixes did not hold (for example because Renovate rebased the branch), then stop.
    - Otherwise continue.
