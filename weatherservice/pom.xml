@@ -13,7 +13,7 @@
     </parent>
 
     <properties>
-        <springdoc.version>2.10.2</springdoc.version>
+        <springdoc.version>3.3.0</springdoc.version>
     </properties>
 
     <dependencies>
@@ -23,9 +23,17 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <!-- Spring Boot 4 split classic RabbitTemplate/RabbitListener support out of spring-boot-starter-amqp
+             (which now targets the new generic AMQP 1.0 client) into this dedicated starter -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-amqp</artifactId>
+            <artifactId>spring-boot-starter-rabbitmq</artifactId>
+        </dependency>
+
+        <!-- Spring Boot 4 defaults to Jackson 3 (tools.jackson.*); this project uses Jackson 2 (com.fasterxml.jackson.*) directly -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
         </dependency>
 
         <!-- Ease development - e.g. with autorestart, see https://spring.io/blog/2015/06/17/devtools-in-spring-boot-1-3 -->
