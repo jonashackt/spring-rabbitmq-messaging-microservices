@@ -5,9 +5,6 @@
   "automerge": true,
   "automergeType": "pr",
   "rebaseWhen": "conflicted",
-  "major": {
-    "automerge": false
-  },
   "gitIgnoredAuthors": [
     "367013718+renovate-repair[bot]@users.noreply.github.com"
   ],
