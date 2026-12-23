@@ -17,7 +17,7 @@ import-schema:
     type: choice
     options: [never, majors]
     default: never
-    description: "Migration policy. never: escalate framework migrations. majors: attempt a bounded migration for major updates. Use majors only when a human reviews and merges major updates (no automerge for majors in renovate.json)."
+    description: "Migration policy. never: escalate framework migrations. majors: attempt a bounded migration for major updates. Set majors only if you trust your tests as the gate: whether a human reviews the result depends on your renovate.json (with automerge for majors it merges on a green build)."
   protected_excludes:
     type: array
     items:
