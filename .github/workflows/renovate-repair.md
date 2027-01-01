@@ -17,12 +17,6 @@ permissions:
   pull-requests: read
   actions: read
 timeout-minutes: 30
-max-ai-credits: 600
-engine:
-  id: claude
-  model-catalog: false
-  env:
-    ANTHROPIC_BASE_URL: https://router.eu.requesty.ai
 network:
   allowed:
     - java
@@ -30,9 +24,9 @@ tools:
   bash:
     - "mvn:*"
 skills:
-  - jonashackt/renovate-repair/skills/dependency-upgrade-repair@v0.1
+  - jonashackt/renovate-repair/skills/dependency-upgrade-repair@v0.2
 imports:
-  - uses: jonashackt/renovate-repair/shared/renovate-repair.md@v0.1
+  - uses: jonashackt/renovate-repair/shared/renovate-repair.md@v0.2
     with:
       stack: maven
       migrations: majors
